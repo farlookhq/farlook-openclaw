@@ -1,21 +1,70 @@
 {
   "id": "farlook",
   "name": "Farlook",
-  "description": "Find public sources, links and excerpts with Farlook.",
+  "description": "Farlook web search provider and optional tools for web data, jobs and monitoring.",
   "homepage": "https://farlook.dev",
   "privacyPolicyUrl": "https://farlook.dev/privacy",
-  "categories": ["web"],
-  "contracts": {"webSearchProviders": ["farlook"]},
-  "setup": {"providers": [{"id": "farlook", "envVars": ["FARLOOK_API_KEY"]}]},
+  "categories": [
+    "web"
+  ],
+  "contracts": {
+    "webSearchProviders": [
+      "farlook"
+    ],
+    "tools": [
+      "farlook_search",
+      "farlook_extract",
+      "farlook_map",
+      "farlook_crawl",
+      "farlook_research",
+      "farlook_batch_extract",
+      "farlook_jobs",
+      "farlook_job",
+      "farlook_cancel_job",
+      "farlook_register_webhook",
+      "farlook_webhook_status",
+      "farlook_auth_status",
+      "farlook_usage",
+      "farlook_logs",
+      "farlook_create_monitor",
+      "farlook_monitors",
+      "farlook_get_monitor",
+      "farlook_stop_monitor",
+      "farlook_monitor_history",
+      "farlook_contents",
+      "farlook_rewind"
+    ]
+  },
+  "setup": {
+    "providers": [
+      {
+        "id": "farlook",
+        "envVars": [
+          "FARLOOK_API_KEY"
+        ]
+      }
+    ]
+  },
   "uiHints": {
     "webSearch.apiKey": {
       "label": "Farlook API key",
       "help": "Use a key with search permission or set FARLOOK_API_KEY.",
       "sensitive": true
+    },
+    "allowWrites": {
+      "label": "Allow confirmed monitor, job and webhook changes"
     }
   },
   "configContracts": {
-    "secretInputs": {"paths": [{"path": "webSearch.apiKey", "expected": "string", "ownerKind": "capability"}]}
+    "secretInputs": {
+      "paths": [
+        {
+          "path": "webSearch.apiKey",
+          "expected": "string",
+          "ownerKind": "capability"
+        }
+      ]
+    }
   },
   "configSchema": {
     "type": "object",
@@ -24,8 +73,84 @@
       "webSearch": {
         "type": "object",
         "additionalProperties": false,
-        "properties": {"apiKey": {"type": ["string", "object"]}}
+        "properties": {
+          "apiKey": {
+            "type": [
+              "string",
+              "object"
+            ]
+          }
+        }
+      },
+      "allowWrites": {
+        "type": "boolean",
+        "default": false
       }
+    }
+  },
+  "toolMetadata": {
+    "farlook_search": {
+      "optional": true
+    },
+    "farlook_extract": {
+      "optional": true
+    },
+    "farlook_map": {
+      "optional": true
+    },
+    "farlook_crawl": {
+      "optional": true
+    },
+    "farlook_research": {
+      "optional": true
+    },
+    "farlook_batch_extract": {
+      "optional": true
+    },
+    "farlook_jobs": {
+      "optional": true
+    },
+    "farlook_job": {
+      "optional": true
+    },
+    "farlook_cancel_job": {
+      "optional": true
+    },
+    "farlook_register_webhook": {
+      "optional": true
+    },
+    "farlook_webhook_status": {
+      "optional": true
+    },
+    "farlook_auth_status": {
+      "optional": true
+    },
+    "farlook_usage": {
+      "optional": true
+    },
+    "farlook_logs": {
+      "optional": true
+    },
+    "farlook_create_monitor": {
+      "optional": true
+    },
+    "farlook_monitors": {
+      "optional": true
+    },
+    "farlook_get_monitor": {
+      "optional": true
+    },
+    "farlook_stop_monitor": {
+      "optional": true
+    },
+    "farlook_monitor_history": {
+      "optional": true
+    },
+    "farlook_contents": {
+      "optional": true
+    },
+    "farlook_rewind": {
+      "optional": true
     }
   }
 }

@@ -1,16 +1,49 @@
 {
   "name": "@farlook/openclaw",
-  "description": "Farlook search provider for the OpenClaw web_search tool",
+  "description": "Farlook web search provider and 21 optional tools for OpenClaw",
   "homepage": "https://farlook.dev/mcp",
   "version": "0.1.0",
   "type": "module",
-  "private": true,
-  "files": ["index.js", "openclaw.plugin.json", "README.md", "banner.png", "BANNER-NOTICE.txt"],
-  "scripts": {"test": "node --test"},
-  "devDependencies": {"openclaw": "2026.12.20"},
+  "files": [
+    "index.js",
+    "openclaw.plugin.json",
+    "README.md",
+    "banner.png",
+    "BANNER-NOTICE.txt",
+    "api-tools.js",
+    "request-builder.js",
+    "operations.json",
+    "API.md"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "openclaw": "2026.12.20"
+  },
   "openclaw": {
-    "extensions": ["./index.js"],
-    "compat": {"pluginApi": ">=2026.12.20"},
-    "install": {"minHostVersion": ">=2026.12.20"}
-  }
+    "extensions": [
+      "./index.js"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.12.20"
+    },
+    "install": {
+      "minHostVersion": ">=2026.12.20"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/farlookhq/farlook-openclaw.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "openclaw",
+    "farlook",
+    "web-search",
+    "web-extraction",
+    "mcp"
+  ]
 }

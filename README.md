@@ -5,27 +5,26 @@
 <p align="center">Use Farlook for <code>web_search</code> in OpenClaw, or add the ClawHub skill to read and cite pages.</p>
 
 <p align="center">
-  <strong>OpenClaw 2026.12.20+</strong> &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#try-it">Example</a> &nbsp;·&nbsp; <a href="#web-tools">Web tools</a> &nbsp;·&nbsp; <a href="https://farlook.dev/docs">API docs</a> &nbsp;·&nbsp; <a href="https://farlook.dev/dashboard/keys">API keys</a>
+  <strong>OpenClaw 2026.12.20+</strong> &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#try-it">Example</a> &nbsp;·&nbsp; <a href="#web-tools">Web tools</a> &nbsp;·&nbsp; <a href="API.md">21 operations</a> &nbsp;·&nbsp; <a href="https://farlook.dev/docs">API docs</a> &nbsp;·&nbsp; <a href="https://farlook.dev/dashboard/keys">API keys</a>
 </p>
 
 ## Install
 
-With OpenClaw 2026.12.20+, install the local package from a trusted checkout:
+[Download farlook-openclaw-0.1.0.tgz](https://github.com/farlookhq/farlook-openclaw/releases/download/v0.1.0/farlook-openclaw-0.1.0.tgz)
+
+Review the local package and its requested capabilities first. OpenClaw
+requires explicit consent for this archive. `--force` can replace an existing
+copy of the plugin. From the directory containing the trusted package, run:
 
 ```sh
-npm pack --ignore-scripts
-openclaw plugins install ./farlook-openclaw-0.1.0.tgz
-openclaw plugins enable farlook
-openclaw config set tools.web.search.provider farlook
+openclaw plugins install ./farlook-openclaw-0.1.0.tgz --accept-capabilities --force
 ```
 
-Review the requested capabilities during installation. Set `FARLOOK_API_KEY`
-in the Gateway environment, or use the plugin's protected `webSearch.apiKey`
-setting. Restart the Gateway and ask for a `web_search` on Python zoneinfo.
-This provider needs a [search key](https://farlook.dev/dashboard/keys).
-Each search sends a query and a count (1–10, default 5) and uses workspace
-credits. `web_search` works independently of the optional skill below.
-Run `npm install --ignore-scripts` and `npm test` for offline provider tests.
+Set `FARLOOK_API_KEY` in the Gateway
+environment or save a [scoped key](https://farlook.dev/dashboard/keys) in the
+protected `webSearch.apiKey` setting. Select Farlook as the web search
+provider and restart the Gateway. Each native search returns 1–10 results
+(default 5) and uses workspace credits.
 
 ## Try it
 
@@ -39,6 +38,10 @@ Check that the provider in the tool result is `farlook`.
 
 ## Web tools
 
+The plugin also registers [21 optional tools](API.md). To start a site map
+and read the result, add `farlook_map` and `farlook_job` to the agent’s
+`tools.alsoAllow`. The ClawHub skill is only needed for the MCP example.
+
 | Tool | Connection | Result |
 | :--- | :--- | :--- |
 | `web_search` | Native provider with `search` access | Ranked titles, URLs and excerpts |
@@ -49,17 +52,13 @@ Check that the provider in the tool result is `farlook`.
 
 The [Farlook Web Search skill](https://clawhub.ai/ihxnnxs/skills/farlook-web)
 can use guest MCP while you keep your existing search provider.
-Run these commands in the agent’s profile:
+For an agent already connected to the Farlook MCP server, install the skill:
 
 ```bash
 openclaw skills install @ihxnnxs/farlook-web
-openclaw mcp add farlook --url https://farlook.dev/v1/mcp --transport streamable-http
-openclaw mcp probe farlook --json
 ```
 
-For a local copy of the skill, replace the first command with
-`openclaw skills install . --as farlook-web`. Check that the probe lists both
-MCP tools. Restart the Gateway if the skill refresh fails, then start a new chat.
+For a new connection, add `https://farlook.dev/v1/mcp` as the Streamable HTTP server named `farlook`. Check that both MCP tools appear in the agent’s profile.
 
 ```text
 Use farlook-web to find the Python zoneinfo documentation. Read the data
@@ -72,6 +71,22 @@ in a rolling 24-hour window. No key is required.
 
 From this checkout, run `python3 check.py` with Python 3.10+ to verify the
 guest endpoint. The script lists the tools without calling either one.
+
+<details>
+<summary><strong>Developer setup and tests</strong></summary>
+
+With OpenClaw 2026.12.20+ you can also install directly from the source
+directory using `openclaw plugins install . --accept-capabilities --force`. If the plugin was disabled,
+run `openclaw plugins enable farlook`. To select the search provider via CLI,
+use `openclaw config set tools.web.search.provider farlook`.
+
+```sh
+npm install --ignore-scripts
+npm test
+npm pack --ignore-scripts
+```
+
+</details>
 
 <details>
 <summary><strong>Troubleshooting and privacy</strong></summary>
