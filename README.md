@@ -10,14 +10,12 @@
 
 ## Install
 
-[Download farlook-openclaw-0.1.0.tgz](https://github.com/farlookhq/farlook-openclaw/releases/download/v0.1.0/farlook-openclaw-0.1.0.tgz)
-
-Review the local package and its requested capabilities first. OpenClaw
-requires explicit consent for this archive. `--force` can replace an existing
-copy of the plugin. From the directory containing the trusted package, run:
+Review [@farlook/openclaw on npm](https://www.npmjs.com/package/@farlook/openclaw)
+and its requested capabilities first. The command accepts those capabilities
+and `--force` can replace an existing copy of the plugin.
 
 ```sh
-openclaw plugins install ./farlook-openclaw-0.1.0.tgz --accept-capabilities --force
+openclaw plugins install npm:@farlook/openclaw --accept-capabilities --force
 ```
 
 Set `FARLOOK_API_KEY` in the Gateway
@@ -74,6 +72,9 @@ guest endpoint. The script lists the tools without calling either one.
 
 <details>
 <summary><strong>Developer setup and tests</strong></summary>
+
+The [GitHub release](https://github.com/farlookhq/farlook-openclaw/releases/tag/v0.1.0)
+includes the npm archive for offline inspection.
 
 With OpenClaw 2026.12.20+ you can also install directly from the source
 directory using `openclaw plugins install . --accept-capabilities --force`. If the plugin was disabled,
