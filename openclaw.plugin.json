@@ -1,0 +1,31 @@
+{
+  "id": "farlook",
+  "name": "Farlook",
+  "description": "Find public sources, links and excerpts with Farlook.",
+  "homepage": "https://farlook.dev",
+  "privacyPolicyUrl": "https://farlook.dev/privacy",
+  "categories": ["web"],
+  "contracts": {"webSearchProviders": ["farlook"]},
+  "setup": {"providers": [{"id": "farlook", "envVars": ["FARLOOK_API_KEY"]}]},
+  "uiHints": {
+    "webSearch.apiKey": {
+      "label": "Farlook API key",
+      "help": "Use a key with search permission or set FARLOOK_API_KEY.",
+      "sensitive": true
+    }
+  },
+  "configContracts": {
+    "secretInputs": {"paths": [{"path": "webSearch.apiKey", "expected": "string", "ownerKind": "capability"}]}
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "webSearch": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {"apiKey": {"type": ["string", "object"]}}
+      }
+    }
+  }
+}

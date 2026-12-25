@@ -1,0 +1,16 @@
+{
+  "name": "@farlook/openclaw",
+  "description": "Farlook search provider for the OpenClaw web_search tool",
+  "homepage": "https://farlook.dev/mcp",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "files": ["index.js", "openclaw.plugin.json", "README.md", "banner.png", "BANNER-NOTICE.txt"],
+  "scripts": {"test": "node --test"},
+  "devDependencies": {"openclaw": "2026.12.20"},
+  "openclaw": {
+    "extensions": ["./index.js"],
+    "compat": {"pluginApi": ">=2026.12.20"},
+    "install": {"minHostVersion": ">=2026.12.20"}
+  }
+}

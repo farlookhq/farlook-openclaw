@@ -1,0 +1,1 @@
+Use farlook-web to find the Python zoneinfo documentation. Read the data sources section. What should a cross-platform app declare if the system has no IANA database? Cite the source.
