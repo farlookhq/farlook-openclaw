@@ -11,7 +11,8 @@
 ## Install
 
 Review [@farlook/openclaw on npm](https://www.npmjs.com/package/@farlook/openclaw)
-and its requested capabilities first. The command accepts those capabilities
+and its requested capabilities first. See the [setup guide](https://farlook.dev/integrations/openclaw)
+and [privacy policy](https://farlook.dev/privacy). The command accepts those capabilities
 and `--force` can replace an existing copy of the plugin.
 
 ```sh
@@ -73,7 +74,7 @@ guest endpoint. The script lists the tools without calling either one.
 <details>
 <summary><strong>Developer setup and tests</strong></summary>
 
-The [GitHub release](https://github.com/farlookhq/farlook-openclaw/releases/tag/v0.1.0)
+The [GitHub release](https://github.com/farlookhq/farlook-openclaw/releases/latest)
 includes the npm archive for offline inspection.
 
 With OpenClaw 2026.12.20+ you can also install directly from the source
@@ -95,6 +96,13 @@ npm pack --ignore-scripts
 **Does installing only the skill replace the native search provider?**
 
 No. The ClawHub skill directs OpenClaw to use the connected MCP tools. You can keep the current provider for other tasks.
+
+**Why does OpenClaw show a provenance warning for ClawHub?**
+
+The [Farlook plugin](https://clawhub.ai/farlook/plugins/farlook) is a community
+package. OpenClaw 2026.12.20 can report `provenance-invalid` for community
+installs from ClawHub. Check the source and version before enabling it.
+The install command above uses npm.
 
 **The probe works. Why can’t my agent search?**
 

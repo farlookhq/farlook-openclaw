@@ -2,8 +2,6 @@
   "id": "farlook",
   "name": "Farlook",
   "description": "Farlook web search provider and optional tools for web data, jobs and monitoring.",
-  "homepage": "https://farlook.dev",
-  "privacyPolicyUrl": "https://farlook.dev/privacy",
   "categories": [
     "web"
   ],

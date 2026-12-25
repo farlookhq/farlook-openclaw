@@ -1,12 +1,13 @@
 {
   "name": "@farlook/openclaw",
   "description": "Farlook web search provider and 21 optional tools for OpenClaw",
-  "homepage": "https://farlook.dev/mcp",
-  "version": "0.1.0",
+  "homepage": "https://farlook.dev/integrations/openclaw",
+  "version": "0.1.1",
   "type": "module",
   "files": [
     "index.js",
     "openclaw.plugin.json",
+    "assets/icon.png",
     "README.md",
     "banner.png",
     "BANNER-NOTICE.txt",
@@ -22,6 +23,9 @@
     "openclaw": "2026.12.20"
   },
   "openclaw": {
+    "build": {
+      "openclawVersion": "2026.12.20"
+    },
     "extensions": [
       "./index.js"
     ],
