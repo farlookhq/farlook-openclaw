@@ -30,7 +30,13 @@
       "farlook_stop_monitor",
       "farlook_monitor_history",
       "farlook_contents",
-      "farlook_rewind"
+      "farlook_rewind",
+      "farlook_data_categories",
+      "farlook_data_platforms",
+      "farlook_data_platform",
+      "farlook_data_methods",
+      "farlook_data_method",
+      "farlook_data_call"
     ]
   },
   "setup": {

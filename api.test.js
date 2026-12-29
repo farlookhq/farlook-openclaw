@@ -43,6 +43,8 @@ test("rejects unsafe request inputs before using a key", () => {
     ["crawl", { url, max_pages: 21 }],
     ["jobs", { cursor: "0" }],
     ["job", { job_id: "../usage" }],
+    ["data_method", { platform: "store", method: "../usage" }],
+    ["data_call", { platform: "store", method: "product", params_json: "[]" }],
     ["logs", { limit: 101 }],
     ["get_monitor", { monitor_id: "invalid" }],
     ["batch_extract", { urls: [url, url] }],
@@ -63,7 +65,7 @@ test("all native tools dispatch authenticated requests with wrapped responses", 
       tools[tool.name] = tool;
     },
   });
-  assert.equal(Object.keys(tools).length, 21);
+  assert.equal(Object.keys(tools).length, 27);
   const backup = { ...process.env };
   t.after(() => {
     process.env = backup;
@@ -88,7 +90,7 @@ test("all native tools dispatch authenticated requests with wrapped responses", 
     assert.match(result.content[0].text, /EXTERNAL_UNTRUSTED_CONTENT/);
     assert.match(result.content[0].text, /response/);
   }
-  assert.equal(fetch.mock.callCount(), 21);
+  assert.equal(fetch.mock.callCount(), 27);
 });
 
 test("combined archive formats and bounded highlights", () => {

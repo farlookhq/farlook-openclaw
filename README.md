@@ -5,7 +5,7 @@
 <p align="center">Use Farlook for <code>web_search</code> in OpenClaw, or add the ClawHub skill to read and cite pages.</p>
 
 <p align="center">
-  <strong>OpenClaw 2026.12.20+</strong> &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#try-it">Example</a> &nbsp;·&nbsp; <a href="#web-tools">Web tools</a> &nbsp;·&nbsp; <a href="API.md">21 operations</a> &nbsp;·&nbsp; <a href="https://farlook.dev/docs">API docs</a> &nbsp;·&nbsp; <a href="https://farlook.dev/dashboard/keys">API keys</a>
+  <strong>OpenClaw 2026.12.20+</strong> &nbsp;·&nbsp; <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#try-it">Example</a> &nbsp;·&nbsp; <a href="#web-tools">Web tools</a> &nbsp;·&nbsp; <a href="API.md">27 operations</a> &nbsp;·&nbsp; <a href="https://farlook.dev/docs">API docs</a> &nbsp;·&nbsp; <a href="https://farlook.dev/dashboard/keys">API keys</a>
 </p>
 
 ## Install
@@ -37,7 +37,7 @@ Check that the provider in the tool result is `farlook`.
 
 ## Web tools
 
-The plugin also registers [21 optional tools](API.md). To start a site map
+The plugin also registers [27 optional tools](API.md). To start a site map
 and read the result, add `farlook_map` and `farlook_job` to the agent’s
 `tools.alsoAllow`. The ClawHub skill is only needed for the MCP example.
 

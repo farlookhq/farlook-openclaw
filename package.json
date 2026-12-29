@@ -1,8 +1,8 @@
 {
   "name": "@farlook/openclaw",
-  "description": "Farlook web search provider and 21 optional tools for OpenClaw",
+  "description": "Farlook web search provider and 27 optional tools for OpenClaw",
   "homepage": "https://farlook.dev/integrations/openclaw",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "type": "module",
   "files": [
     "index.js",
